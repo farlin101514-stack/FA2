@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+
+</head>
+<body>
+
+    <!---Asks the user for their information and what they want to order-->
+    <h4>Order Form</h4>
+    <form onsubmit="printReceipt(); return false;"> 
+        <label for="fullName">Full Name:</label>
+        <input type="text" id="fullName"><br>
+        <label for="grSec">Grade & Section:</label>
+        <input type="text" id="grSec" value="NA for F&S"> <br><br><br>
+        <label for="foo">Food:</label>
+        <select id="foo">
+            <option value="Chicken meal">Chicken meal (PHP 75)</option>
+            <option value="Pork meal">Pork meal (PHP 85)</option>
+            <option value="Beef meal">Beef meal (PHP 105)</option>
+        </select> <br>
+        <label for="quan">Quantity(Max of 5):</label>
+        <input type="number" id="quan" min="1" max="5"><br>
+        <label for="cusType">Client Type(Student or Faculty/Staff):</label>
+        <select id="cusType">
+            <option value="student">Student</option>
+            <option value="facstaf">Faculty/Staff</option>
+        </select> <br><br>
+        <input type="submit" value="Place Order">
+    </form>
+
+    <br><br><h4>Order Summary</h4>
+    <p id="demo"></p>
+</body>
+</html>
+<script>
+
+    //prints the receipt and defines all the variables needed 
+    function printReceipt() {
+
+    let fullName = document.getElementById("fullName").value;
+    let grSec = document.getElementById("grSec").value;
+    let quan = document.getElementById("quan").value;
+    let foo = document.getElementById("foo").value;
+    let cusType = document.getElementById("cusType").value;
+    let stotal = calculateSubtotal(foo, quan);
+    let discount = calculateDiscount(stotal, cusType);
+    let total = stotal - discount;
+
+            document.getElementById("demo").innerHTML = "Name: " + fullName + "<br>" + "Grade & Section " + grSec + "<br>" + "Order: " + foo + "<br>" + "Quantity: " + quan + "<br>" + "Subtotal: PHP " + stotal + "<br>" + "Discount: PHP " + discount + "<br>" + "Total: PHP" + total + "<br>" + "Thank you for your patronage!"; 
+    
+    }
+    //defines price and then calculates by multiplying price and the quantity
+    function calculateSubtotal(foo, quan){
+        var price;
+        switch (foo) {
+            case "Chicken meal": 
+            price = 75;
+            return price * quan;
+            break;
+            case "Pork meal":
+            price = 85; 
+            return price * quan;
+            break;
+            case "Beef meal": 
+            price = 105
+            return price * quan;
+            break;
+            default: 
+            document.getElementById("demo").innerHTML = "Item inputted was not found. Sorry!";
+            break;
+        }
+    }
+    //calculates discount using the subtotal and multiplying it by 0.2 if you are a student, but if youre a faculty or staff then it sets it to 0
+    function calculateDiscount(stotal, cusType) {
+
+        switch(cusType) {
+            case "student":
+            return stotal * 0.2;
+            break;
+            default:
+            return 0;
+            break;
+        }
+    }
+</script>
